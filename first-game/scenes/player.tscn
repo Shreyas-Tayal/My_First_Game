@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://b3hjlgmu1lcvb"]
+
+[ext_resource type="Texture2D" uid="uid://bcw6tanlj8bum" path="res://assets/Mana Seed Farmer Sprite Free Sample/farmer base sheets/01body/fbas_1body_human_00.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://bhqlgaeisqull" path="res://scripts/player.gd" id="1_g2els"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qhqgy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2els")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(12, 26)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=134980621]
+collision_layer = 2
+script = ExtResource("1_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1158133443]
+sprite_frames = SubResource("SpriteFrames_qhqgy")
+frame_progress = 0.13676907
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1093627514]
+z_index = 5
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_g2els")

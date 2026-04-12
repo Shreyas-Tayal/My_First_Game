@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://8b7ot1xwc7dy"]
+
+[ext_resource type="Script" uid="uid://d4m67j3pmal48" path="res://scenes/chain.gd" id="1_i8vwp"]
+[ext_resource type="Texture2D" uid="uid://ca4sdtfe23fk6" path="res://assets/Chain/link.png" id="1_r1vlr"]
+[ext_resource type="Texture2D" uid="uid://2i4xgdq08v5h" path="res://assets/Chain/hook.png" id="2_i8vwp"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6wnao"]
+radius = 5.0
+
+[node name="Chain" type="Node2D" unique_id=960189821]
+scale = Vector2(0.275, 0.275)
+script = ExtResource("1_i8vwp")
+
+[node name="Links" type="Sprite2D" parent="." unique_id=711982842]
+texture_repeat = 2
+texture = ExtResource("1_r1vlr")
+centered = false
+offset = Vector2(-8, 0)
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 360)
+
+[node name="Tip" type="CharacterBody2D" parent="." unique_id=1115208666]
+collision_layer = 4
+collision_mask = 3
+
+[node name="Hook" type="Sprite2D" parent="Tip" unique_id=318665244]
+visible = false
+texture = ExtResource("2_i8vwp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tip" unique_id=635536470]
+position = Vector2(0, 10.909091)
+shape = SubResource("CapsuleShape2D_6wnao")
