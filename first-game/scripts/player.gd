@@ -4,22 +4,30 @@ const SPEED = 170.0
 const JUMP_VELOCITY = -300.0
 
 const GRAVITY = 18
+
 const WALL_SLIDE_SPEED = 30
 const WALL_JUMP_FORCE = 100
-
 var wall_contact_coyote: float = 0.0
 const WALL_CONTACT_COYOTE_TIME: float = 0.1
-
 var wall_jump_lock: float = 0.0
 const WALL_JUMP_LOCK_TIME: float = 0.1
 
 var look_dir_x:int = 0
 
-const CHAIN_PULL = 105
-var chain_velocity := Vector2(0,0)
+enum State { NORMAL, SWINGING }
+var current_state = State.NORMAL
+@onready var grapple_system = $GrapplingHookSystem
 
-func _physics_process(delta: float) -> void:
+func _ready():
+	print("grapple system: ", grapple_system)
 
+func _physics_process(delta: float):
+	if (current_state == State.SWINGING):
+		_process_swinging()
+		return
+	_process_normal(delta)
+
+func _process_normal(delta):
 	# Handle jump.
 	if is_on_floor() or (wall_contact_coyote > 0.0 and look_dir_x != 0):
 		if Input.is_action_just_pressed("jump"):
@@ -49,5 +57,17 @@ func _physics_process(delta: float) -> void:
 		wall_contact_coyote -= delta
 		velocity.y += GRAVITY
 		look_dir_x = 0
+
+	if Input.is_action_just_pressed("shoot_grapple"):
+		print("1")
+		grapple_system.try_fire_grapple()
 		
 	move_and_slide()
+
+func _process_swinging():
+	# alredy swinging
+	# only listen for release input
+
+	if Input.is_action_just_pressed("jump"):
+		current_state = State.NORMAL
+		grapple_system.detach()

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b3hjlgmu1lcvb" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Texture2D" uid="uid://dk1siqfphfhip" path="res://assets/kenney_pixel-platformer/Tilemap/tilemap_packed.png" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://btvetxn3a0nfn" path="res://scenes/killzone.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://do2qt20tw52jl" path="res://scenes/GrapplingHookSystem.tscn" id="4_iywne"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iywne"]
 texture = ExtResource("1_lbhrr")
@@ -247,8 +248,8 @@ texture_region_size = Vector2i(18, 18)
 
 [sub_resource type="TileSet" id="TileSet_lbhrr"]
 tile_size = Vector2i(18, 18)
-physics_layer_0/collision_layer = 1
-physics_layer_0/collision_mask = 0
+physics_layer_0/collision_layer = 5
+physics_layer_0/collision_mask = 2
 sources/6 = SubResource("TileSetAtlasSource_lnu2h")
 sources/0 = SubResource("TileSetAtlasSource_iywne")
 
@@ -273,6 +274,8 @@ position = Vector2(-1, -28)
 position = Vector2(0, 3)
 zoom = Vector2(3, 3)
 position_smoothing_enabled = true
+
+[node name="GrapplingHookSystem" parent="player" unique_id=344766881 instance=ExtResource("4_iywne")]
 
 [node name="killzone" parent="." unique_id=1602177634 instance=ExtResource("3_lnu2h")]
 

@@ -23,13 +23,14 @@ size = Vector2(12, 26)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=134980621]
 collision_layer = 2
+collision_mask = 5
 script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1158133443]
+position = Vector2(0, 1.41)
 sprite_frames = SubResource("SpriteFrames_qhqgy")
 frame_progress = 0.13676907
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1093627514]
 z_index = 5
-position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_g2els")

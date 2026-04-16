@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://do2qt20tw52jl"]
+
+[ext_resource type="Texture2D" uid="uid://2i4xgdq08v5h" path="res://assets/Chain/hook.png" id="1_h05rv"]
+[ext_resource type="Script" uid="uid://cnuqrfx5b1kjk" path="res://scripts/grapple.gd" id="1_kspco"]
+[ext_resource type="Texture2D" uid="uid://ca4sdtfe23fk6" path="res://assets/Chain/link.png" id="2_55i8l"]
+[ext_resource type="Texture2D" uid="uid://b5u0gtulrmsbb" path="res://assets/kenney_pixel-platformer/Tiles/tile_0002.png" id="2_kspco"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n20dm"]
+
+[node name="GrapplingHookSystem" type="Node2D" unique_id=344766881]
+script = ExtResource("1_kspco")
+
+[node name="GrappleAnchor" type="StaticBody2D" parent="." unique_id=1006115436]
+
+[node name="Sprite2D" type="Sprite2D" parent="GrappleAnchor" unique_id=1463660666]
+visible = false
+texture = ExtResource("1_h05rv")
+
+[node name="PlayerAnchor" type="RigidBody2D" parent="." unique_id=1197802046]
+position = Vector2(50, 70)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerAnchor" unique_id=71328111]
+shape = SubResource("CircleShape2D_n20dm")
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerAnchor" unique_id=1837011066]
+texture = ExtResource("2_kspco")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=1206076057]
+node_a = NodePath("../GrappleAnchor")
+node_b = NodePath("../PlayerAnchor")
+softness = 3.0
+
+[node name="Rope" type="Line2D" parent="." unique_id=1922293369]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(-9, -60)
+points = PackedVector2Array(9, 60, 59, 130)
+texture = ExtResource("2_55i8l")
+texture_mode = 1
